@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "gpumod",
+  "version": "0.1.0+mc1.21.9-1.21.11",
+  "name": "GPU Server Mod",
+  "description": "Runs Minecraft server compute on the GPU via OpenCL. The chunk-generation task transpiles the world\u0027s own noise router into an OpenCL kernel that is bit-for-bit identical to vanilla terrain, verified against the CPU at runtime. Every task defaults to OFF, and the tasks other than chunk generation replace or duplicate vanilla systems and will visibly change gameplay - read config/gpumod.properties before enabling anything. Runs fine with no GPU present: it just stays on the CPU.",
+  "authors": [
+    "GPUMod Team"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "com.gpumod.mod.GPUMod"
+    ],
+    "chunky": [
+      "com.gpumod.mod.compat.ChunkyIntegration"
+    ]
+  },
+  "mixins": [
+    "gpumod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "\u003e\u003d0.16.0",
+    "fabric-api": "*",
+    "minecraft": [
+      "1.21.9",
+      "1.21.10",
+      "1.21.11"
+    ],
+    "java": "\u003e\u003d21"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/jocl-2.0.5.jar"
+    }
+  ]
+}
