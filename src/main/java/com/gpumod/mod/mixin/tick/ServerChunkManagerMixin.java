@@ -109,9 +109,9 @@ public abstract class ServerChunkManagerMixin {
                         BlockState state = section.getBlockState(lx, ly = bits >> 8 & 0xF, lz = bits >> 16 & 0xF);
                         int type = this.mapBlockType(state);
                         if (type == 0) continue;
-                        int wx = pos.x * 16 + lx;
+                        int wx = pos.x() * 16 + lx;
                         int wy = sectionY * 16 + ly;
-                        int wz = pos.z * 16 + lz;
+                        int wz = pos.z() * 16 + lz;
                         cursor.set(wx, wy, wz);
                         candidates.add(new RandomTickTask.Candidate((short)type, ServerChunkManagerMixin.extractAge(state), (byte)this.level.getMaxLocalRawBrightness((BlockPos)cursor), wx, wy, wz));
                     }
@@ -129,7 +129,7 @@ public abstract class ServerChunkManagerMixin {
                 switch (result.resultCode) {
                     case 1: 
                     case 3: {
-                        currentState.randomTick(this.level, pos, this.level.random);
+                        currentState.randomTick(this.level, pos, this.level.getRandom());
                         break;
                     }
                     case 2: 
@@ -148,10 +148,10 @@ public abstract class ServerChunkManagerMixin {
     }
 
     private static byte extractAge(BlockState state) {
-        for (Map.Entry entry : state.getValues().entrySet()) {
+        for (Property.Value<?> entry : state.getValues().toList()) {
             Comparable value;
-            String name = ((Property)entry.getKey()).getName();
-            if (!"age".equals(name) && !"level".equals(name) && !"stage".equals(name) || !((value = (Comparable)entry.getValue()) instanceof Integer)) continue;
+            String name = entry.property().getName();
+            if (!"age".equals(name) && !"level".equals(name) && !"stage".equals(name) || !((value = (Comparable)entry.value()) instanceof Integer)) continue;
             return (byte)Math.min(255, (Integer)value);
         }
         return 0;
@@ -162,12 +162,12 @@ public abstract class ServerChunkManagerMixin {
         HashSet<Long> seen = new HashSet<Long>();
         int simDistance = this.level.getServer().getPlayerList().getSimulationDistance();
         for (ServerPlayer player : this.level.players()) {
-            int cx = player.chunkPosition().x;
-            int cz = player.chunkPosition().z;
+            int cx = player.chunkPosition().x();
+            int cz = player.chunkPosition().z();
             for (int dx = -simDistance; dx <= simDistance; ++dx) {
                 for (int dz = -simDistance; dz <= simDistance; ++dz) {
                     LevelChunk chunk;
-                    if (!seen.add(ChunkPos.asLong((int)(cx + dx), (int)(cz + dz))) || (chunk = this.level.getChunkSource().getChunkNow(cx + dx, cz + dz)) == null) continue;
+                    if (!seen.add(ChunkPos.pack((int)(cx + dx), (int)(cz + dz))) || (chunk = this.level.getChunkSource().getChunkNow(cx + dx, cz + dz)) == null) continue;
                     chunks.add(chunk);
                 }
             }

@@ -28,7 +28,7 @@ public final class BatchCoalescer<Q, R> {
     private volatile long batches;
     private volatile long items;
     private volatile int largestBatch;
-    private final R NOT_READY = new Object();
+    private final Object NOT_READY = new Object();
 
     public BatchCoalescer(int maxBatch, long minLinger, long maxLinger, Function<List<Q>, List<R>> processor) {
         this.maxBatch = Math.max(1, maxBatch);
@@ -152,7 +152,7 @@ public final class BatchCoalescer<Q, R> {
         R value;
         Completed<R> batch = this.completed.get(forGeneration);
         if (batch == null) {
-            return this.NOT_READY;
+            return (R)this.NOT_READY;
         }
         Object object = value = index < batch.slots.size() ? batch.slots.set(index, null) : null;
         if (--batch.outstanding == 0) {

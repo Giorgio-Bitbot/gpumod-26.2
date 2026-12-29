@@ -27,7 +27,7 @@ import org.jocl.cl_kernel;
 import org.jocl.cl_mem;
 
 public class EntityPhysicsTask
-extends ComputeTask<Input, Output> {
+extends ComputeTask<EntityPhysicsTask.Input, EntityPhysicsTask.Output> {
     public EntityPhysicsTask(GPUEngine engine) {
         super(engine);
     }

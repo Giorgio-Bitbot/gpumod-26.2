@@ -24,7 +24,7 @@ public final class DensityInstaller {
     }
 
     public static DensityFunction.Visitor visitor(GPUEngine engine, String label, AtomicInteger counter) {
-        HashMap byFingerprint = new HashMap();
+        HashMap<Object, DensityProgram> byFingerprint = new HashMap<>();
         return node -> {
             DensityTranspiler.Program program;
             if (node instanceof GpuDensityFunction) {

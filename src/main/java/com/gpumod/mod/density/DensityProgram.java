@@ -69,7 +69,7 @@ implements AutoCloseable {
         this.kernelName = DensityProgram.uniqueKernelName(label);
         this.programKey = "generated:density:" + label;
         GPUConfig config = GPUConfig.getInstance();
-        BatchCoalescer batchCoalescer = this.coalescer = config.chunkGenMaxBatch > 1 ? new BatchCoalescer(config.chunkGenMaxBatch, config.chunkGenMinLingerMicros * 1000L, config.chunkGenMaxLingerMicros * 1000L, this::runBatch) : null;
+        this.coalescer = config.chunkGenMaxBatch > 1 ? new BatchCoalescer<FillRequest, Boolean>(config.chunkGenMaxBatch, config.chunkGenMinLingerMicros * 1000L, config.chunkGenMaxLingerMicros * 1000L, this::runBatch) : null;
         if (this.coalescer != null) {
             this.coalescer.setBulkModeSignal(ChunkyIntegration::isPregenerationRunning);
         }

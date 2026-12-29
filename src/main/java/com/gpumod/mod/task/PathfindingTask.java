@@ -29,7 +29,7 @@ import org.jocl.cl_kernel;
 import org.jocl.cl_mem;
 
 public class PathfindingTask
-extends ComputeTask<Input, Output> {
+extends ComputeTask<PathfindingTask.Input, PathfindingTask.Output> {
     public static final int MAX_PATH_LENGTH = 64;
     private static final int RESULT_INTS_PER_REQUEST = 194;
     private final ThreadLocal<cl_mem> navInFlight = new ThreadLocal();

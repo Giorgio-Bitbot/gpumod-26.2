@@ -63,7 +63,7 @@ public class ComputePipeline<R, T> {
             this.lock.unlock();
         }
         if (requests.size() < this.minBatchSize) {
-            for (CompletableFuture<Object> completableFuture : futures) {
+            for (CompletableFuture<T> completableFuture : futures) {
                 completableFuture.complete(null);
             }
             return;
@@ -106,7 +106,7 @@ public class ComputePipeline<R, T> {
             this.lock.unlock();
         }
         if (requests.size() < this.minBatchSize) {
-            for (CompletableFuture<Object> completableFuture : futures) {
+            for (CompletableFuture<T> completableFuture : futures) {
                 completableFuture.complete(null);
             }
             return;

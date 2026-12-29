@@ -39,7 +39,7 @@ public abstract class EntityPhysicsMixin {
         if (!GPUMod.isGPUReady() || !GPUConfig.getInstance().entityPhysicsEnabled) {
             return;
         }
-        ServerLevel world = (ServerLevel)this;
+        ServerLevel world = (ServerLevel)(Object)this;
         try {
             ArrayList<Entity> entities = new ArrayList<Entity>();
             for (Entity entity : world.getAllEntities()) {

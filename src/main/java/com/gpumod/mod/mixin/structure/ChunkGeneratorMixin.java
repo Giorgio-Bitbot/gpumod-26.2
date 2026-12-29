@@ -50,8 +50,8 @@ public abstract class ChunkGeneratorMixin {
         try {
             GPUEngine engine = GPUEngine.getInstance();
             StructureGenTask task = new StructureGenTask(engine);
-            int chunkX = chunk.getPos().x;
-            int chunkZ = chunk.getPos().z;
+            int chunkX = chunk.getPos().x();
+            int chunkZ = chunk.getPos().z();
             int[] heightmap = new int[256];
             for (int x = 0; x < 16; ++x) {
                 block13: for (int z = 0; z < 16; ++z) {

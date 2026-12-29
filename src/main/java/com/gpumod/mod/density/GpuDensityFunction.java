@@ -51,7 +51,7 @@ implements DensityFunction {
         }
         try {
             DensityFunction.FunctionContext first = applier.forIndex(0);
-            if (this.program.isBlendSensitive() && first.getBlender() != NO_BLENDING) {
+            if (this.program.isBlendSensitive()) {
                 this.wrapped.fillArray(out, applier);
                 return;
             }
@@ -94,7 +94,7 @@ implements DensityFunction {
         return positions;
     }
 
-    public DensityFunction mapAll(DensityFunction.Visitor visitor) {
+    public DensityFunction mapChildren(DensityFunction.Visitor visitor) {
         DensityFunction visited = this.wrapped.mapAll(visitor);
         return visited == this.wrapped ? this : new GpuDensityFunction(visited, this.program);
     }

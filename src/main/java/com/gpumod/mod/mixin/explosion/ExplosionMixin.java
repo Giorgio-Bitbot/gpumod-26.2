@@ -91,7 +91,7 @@ public abstract class ExplosionMixin {
                 if (world.getBlockState(pos = new BlockPos(bx, by, bz)).isAir()) continue;
                 world.destroyBlock(pos, true);
             }
-            cir.setReturnValue((Object)output.affectedBlockPositions.size());
+            cir.setReturnValue(output.affectedBlockPositions.size());
             return;
         }
         catch (Throwable e) {

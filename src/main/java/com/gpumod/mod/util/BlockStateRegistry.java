@@ -80,7 +80,7 @@ public class BlockStateRegistry {
             return;
         }
         try {
-            this.opacityTable[id] = (byte)Math.min(15, state.getLightBlock());
+            this.opacityTable[id] = (byte)Math.min(15, state.getLightDampening());
         }
         catch (NullPointerException e) {
             this.opacityTable[id] = 15;

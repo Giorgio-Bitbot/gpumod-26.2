@@ -78,7 +78,7 @@ public abstract class ServerLightingProviderMixin {
                 int iterations = GPUConfig.getInstance().lightingMaxIterations;
                 byte[] blockLight = lightingTask.computeBlockLight(new LightingTask.LightInput(opacity, emission, null, 48, height, 48, iterations));
                 byte[] skyLight = lightingTask.computeSkyLight(new LightingTask.LightInput(opacity, new byte[opacity.length], null, 48, height, 48, iterations));
-                this.applyCentreChunk((LevelLightEngine)this, chunkPos, blockLight, skyLight, minY, height);
+                this.applyCentreChunk((LevelLightEngine)(Object)this, chunkPos, blockLight, skyLight, minY, height);
                 cir.setReturnValue(CompletableFuture.completedFuture(chunk));
             }
         }
@@ -121,7 +121,7 @@ public abstract class ServerLightingProviderMixin {
                     chunks[slot] = centre;
                     continue;
                 }
-                Object view = ServerLightingProviderMixin.lightChunk(chunkProvider, centrePos.x + dx, centrePos.z + dz);
+                Object view = ServerLightingProviderMixin.lightChunk(chunkProvider, centrePos.x() + dx, centrePos.z() + dz);
                 if (!(view instanceof ChunkAccess)) {
                     return null;
                 }
@@ -146,7 +146,7 @@ public abstract class ServerLightingProviderMixin {
             return null;
         }
         try {
-            LevelLightEngine provider = (LevelLightEngine)this;
+            LevelLightEngine provider = (LevelLightEngine)(Object)this;
             Field blockProvider = LevelLightEngine.class.getDeclaredField("blockEngine");
             blockProvider.setAccessible(true);
             Object lightProvider = blockProvider.get(provider);

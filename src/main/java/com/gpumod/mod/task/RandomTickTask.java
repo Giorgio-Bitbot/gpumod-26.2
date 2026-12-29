@@ -64,7 +64,6 @@ public class RandomTickTask {
         cl_mem dSeeds = pool.acquireDevice(seedsSize);
         cl_mem dOut = pool.acquireDevice(outSize);
         try {
-            Candidate c2;
             ByteBuffer hTypes = pool.acquireHost(typesSize);
             ByteBuffer hMeta = pool.acquireHost(metaSize);
             ByteBuffer hLight = pool.acquireHost(lightSize);
@@ -96,8 +95,7 @@ public class RandomTickTask {
             pool.releaseHost(hPos);
             pool.releaseHost(hSeeds);
             cl_kernel kernel = km.getKernel("process_random_ticks");
-            c2 = kernel;
-            synchronized (c2) {
+            synchronized (kernel) {
                 CL.clSetKernelArg((cl_kernel)kernel, (int)0, (long)Sizeof.cl_mem, (Pointer)Pointer.to((NativePointerObject)dTypes));
                 CL.clSetKernelArg((cl_kernel)kernel, (int)1, (long)Sizeof.cl_mem, (Pointer)Pointer.to((NativePointerObject)dMeta));
                 CL.clSetKernelArg((cl_kernel)kernel, (int)2, (long)Sizeof.cl_mem, (Pointer)Pointer.to((NativePointerObject)dLight));

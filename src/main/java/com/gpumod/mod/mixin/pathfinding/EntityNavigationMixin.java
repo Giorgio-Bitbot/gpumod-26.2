@@ -70,7 +70,7 @@ public abstract class EntityNavigationMixin {
                     nodes.add(new Node(cached.waypointsX[i], cached.waypointsY[i], cached.waypointsZ[i]));
                 }
                 Path path = new Path(nodes, target, true);
-                cir.setReturnValue((Object)path);
+                cir.setReturnValue(path);
                 return;
             }
             BlockPos entityPos = this.mob.blockPosition();
