@@ -1,136 +1,20 @@
-
-Welcome to Gradle 9.5.1!
-
-Here are the highlights of this release:
- - Task provenance in reports and failure messages
- - Type-safe accessors for precompiled Kotlin Settings plugins
-
-For more details see https://docs.gradle.org/9.5.1/release-notes.html
-
 Starting a Gradle Daemon (subsequent builds will be faster)
 
 > Configure project :
 Fabric Loom: 1.17.21
 
 > Task :compileJava
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/PathfindingTask.java:32: error: cannot find symbol
-extends ComputeTask<Input, Output> {
-                    ^
-  symbol: class Input
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/PathfindingTask.java:32: error: cannot find symbol
-extends ComputeTask<Input, Output> {
-                           ^
-  symbol: class Output
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/EntityPhysicsTask.java:30: error: cannot find symbol
-extends ComputeTask<Input, Output> {
-                    ^
-  symbol: class Input
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/EntityPhysicsTask.java:30: error: cannot find symbol
-extends ComputeTask<Input, Output> {
-                           ^
-  symbol: class Output
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/util/BlockStateRegistry.java:83: error: cannot find symbol
-            this.opacityTable[id] = (byte)Math.min(15, state.getLightBlock());
-                                                            ^
-  symbol:   method getLightBlock()
-  location: variable state of type BlockState
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/ComputePipeline.java:66: error: incompatible types: CompletableFuture<T> cannot be converted to CompletableFuture<Object>
-            for (CompletableFuture<Object> completableFuture : futures) {
-                                                               ^
-  where T is a type-variable:
-    T extends Object declared in class ComputePipeline
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/ComputePipeline.java:109: error: incompatible types: CompletableFuture<T> cannot be converted to CompletableFuture<Object>
-            for (CompletableFuture<Object> completableFuture : futures) {
-                                                               ^
-  where T is a type-variable:
-    T extends Object declared in class ComputePipeline
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/batch/BatchCoalescer.java:31: error: incompatible types: Object cannot be converted to R
-    private final R NOT_READY = new Object();
-                                ^
-  where R is a type-variable:
-    R extends Object declared in class BatchCoalescer
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/GpuDensityFunction.java:21: error: GpuDensityFunction is not abstract and does not override abstract method mapChildren(Visitor) in DensityFunction
-public final class GpuDensityFunction
-             ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/GpuDensityFunction.java:54: error: cannot find symbol
-            if (this.program.isBlendSensitive() && first.getBlender() != NO_BLENDING) {
-                                                        ^
-  symbol:   method getBlender()
-  location: variable first of type FunctionContext
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityProgram.java:72: error: incompatible types: invalid method reference
-        BatchCoalescer batchCoalescer = this.coalescer = config.chunkGenMaxBatch > 1 ? new BatchCoalescer(config.chunkGenMaxBatch, config.chunkGenMinLingerMicros * 1000L, config.chunkGenMaxLingerMicros * 1000L, this::runBatch) : null;
-                                                                                                                                                                                                                   ^
-    incompatible types: Object cannot be converted to List<FillRequest>
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityInstaller.java:42: error: incompatible types: Object cannot be converted to DensityProgram
-            DensityProgram shared = byFingerprint.computeIfAbsent(program.fingerprint(), fingerprint -> new DensityProgram(engine, program, label + "_" + counter.incrementAndGet()));
-                                                                 ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/RandomTickTask.java:74: error: variable c2 is already defined in method executeSync(Input)
-            for (Candidate c2 : input.candidates) {
-                           ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/RandomTickTask.java:99: error: incompatible types: cl_kernel cannot be converted to Candidate
-            c2 = kernel;
-                 ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:81: error: incompatible types: ServerLightingProviderMixin cannot be converted to LevelLightEngine
-                this.applyCentreChunk((LevelLightEngine)this, chunkPos, blockLight, skyLight, minY, height);
-                                                        ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:124: error: x has private access in ChunkPos
-                Object view = ServerLightingProviderMixin.lightChunk(chunkProvider, centrePos.x + dx, centrePos.z + dz);
-                                                                                             ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:124: error: z has private access in ChunkPos
-                Object view = ServerLightingProviderMixin.lightChunk(chunkProvider, centrePos.x + dx, centrePos.z + dz);
-                                                                                                               ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:149: error: incompatible types: ServerLightingProviderMixin cannot be converted to LevelLightEngine
-            LevelLightEngine provider = (LevelLightEngine)this;
-                                                          ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:112: error: x has private access in ChunkPos
-                        int wx = pos.x * 16 + lx;
-                                    ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:114: error: z has private access in ChunkPos
-                        int wz = pos.z * 16 + lz;
-                                    ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:132: error: random has protected access in Level
-                        currentState.randomTick(this.level, pos, this.level.random);
-                                                                           ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:151: error: cannot find symbol
-        for (Map.Entry entry : state.getValues().entrySet()) {
-                                                ^
-  symbol:   method entrySet()
-  location: interface Stream<Value<?>>
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:165: error: x has private access in ChunkPos
-            int cx = player.chunkPosition().x;
-                                           ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:166: error: z has private access in ChunkPos
-            int cz = player.chunkPosition().z;
-                                           ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:170: error: cannot find symbol
-                    if (!seen.add(ChunkPos.asLong((int)(cx + dx), (int)(cz + dz))) || (chunk = this.level.getChunkSource().getChunkNow(cx + dx, cz + dz)) == null) continue;
-                                          ^
-  symbol:   method asLong(int,int)
-  location: class ChunkPos
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/structure/ChunkGeneratorMixin.java:53: error: x has private access in ChunkPos
-            int chunkX = chunk.getPos().x;
-                                       ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/structure/ChunkGeneratorMixin.java:54: error: z has private access in ChunkPos
-            int chunkZ = chunk.getPos().z;
-                                       ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/explosion/ExplosionMixin.java:94: error: incompatible types: Object cannot be converted to Integer
-            cir.setReturnValue((Object)output.affectedBlockPositions.size());
-                               ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/physics/EntityPhysicsMixin.java:42: error: incompatible types: EntityPhysicsMixin cannot be converted to ServerLevel
-        ServerLevel world = (ServerLevel)this;
-                                         ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/pathfinding/EntityNavigationMixin.java:73: error: incompatible types: Object cannot be converted to Path
-                cir.setReturnValue((Object)path);
-                                   ^
+/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityTranspiler.java:87: error: unreported exception IOException; must be caught or declared to be thrown
+            stream.close();
+                        ^
 Note: /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/GPUEngine.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-30 errors
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798577146505.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798577523787.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/gpumod-26.2/gpumod-26.2/build/reports/problems/problems-report.html
 
@@ -140,120 +24,13 @@ FAILURE: Build failed with an exception.
 Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
 > Compilation failed; see the compiler output below.
   Note: /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/GPUEngine.java uses or overrides a deprecated API.
+  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityTranspiler.java:87: error: unreported exception IOException; must be caught or declared to be thrown
+              stream.close();
+                          ^
   Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/GpuDensityFunction.java:21: error: GpuDensityFunction is not abstract and does not override abstract method mapChildren(Visitor) in DensityFunction
-  public final class GpuDensityFunction
-               ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/ComputePipeline.java:66: error: incompatible types: CompletableFuture<T> cannot be converted to CompletableFuture<Object>
-              for (CompletableFuture<Object> completableFuture : futures) {
-                                                                 ^
-    where T is a type-variable:
-      T extends Object declared in class ComputePipeline
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/ComputePipeline.java:109: error: incompatible types: CompletableFuture<T> cannot be converted to CompletableFuture<Object>
-              for (CompletableFuture<Object> completableFuture : futures) {
-                                                                 ^
-    where T is a type-variable:
-      T extends Object declared in class ComputePipeline
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/batch/BatchCoalescer.java:31: error: incompatible types: Object cannot be converted to R
-      private final R NOT_READY = new Object();
-                                  ^
-    where R is a type-variable:
-      R extends Object declared in class BatchCoalescer
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityProgram.java:72: error: incompatible types: invalid method reference
-          BatchCoalescer batchCoalescer = this.coalescer = config.chunkGenMaxBatch > 1 ? new BatchCoalescer(config.chunkGenMaxBatch, config.chunkGenMinLingerMicros * 1000L, config.chunkGenMaxLingerMicros * 1000L, this::runBatch) : null;
-                                                                                                                                                                                                                     ^
-      incompatible types: Object cannot be converted to List<FillRequest>
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityInstaller.java:42: error: incompatible types: Object cannot be converted to DensityProgram
-              DensityProgram shared = byFingerprint.computeIfAbsent(program.fingerprint(), fingerprint -> new DensityProgram(engine, program, label + "_" + counter.incrementAndGet()));
-                                                                   ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/RandomTickTask.java:99: error: incompatible types: cl_kernel cannot be converted to Candidate
-              c2 = kernel;
-                   ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:81: error: incompatible types: ServerLightingProviderMixin cannot be converted to LevelLightEngine
-                  this.applyCentreChunk((LevelLightEngine)this, chunkPos, blockLight, skyLight, minY, height);
-                                                          ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:149: error: incompatible types: ServerLightingProviderMixin cannot be converted to LevelLightEngine
-              LevelLightEngine provider = (LevelLightEngine)this;
-                                                            ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/explosion/ExplosionMixin.java:94: error: incompatible types: Object cannot be converted to Integer
-              cir.setReturnValue((Object)output.affectedBlockPositions.size());
-                                 ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/physics/EntityPhysicsMixin.java:42: error: incompatible types: EntityPhysicsMixin cannot be converted to ServerLevel
-          ServerLevel world = (ServerLevel)this;
-                                           ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/pathfinding/EntityNavigationMixin.java:73: error: incompatible types: Object cannot be converted to Path
-                  cir.setReturnValue((Object)path);
-                                     ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:124: error: x has private access in ChunkPos
-                  Object view = ServerLightingProviderMixin.lightChunk(chunkProvider, centrePos.x + dx, centrePos.z + dz);
-                                                                                               ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:124: error: z has private access in ChunkPos
-                  Object view = ServerLightingProviderMixin.lightChunk(chunkProvider, centrePos.x + dx, centrePos.z + dz);
-                                                                                                                 ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:112: error: x has private access in ChunkPos
-                          int wx = pos.x * 16 + lx;
-                                      ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:114: error: z has private access in ChunkPos
-                          int wz = pos.z * 16 + lz;
-                                      ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:132: error: random has protected access in Level
-                          currentState.randomTick(this.level, pos, this.level.random);
-                                                                             ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:165: error: x has private access in ChunkPos
-              int cx = player.chunkPosition().x;
-                                             ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:166: error: z has private access in ChunkPos
-              int cz = player.chunkPosition().z;
-                                             ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/structure/ChunkGeneratorMixin.java:53: error: x has private access in ChunkPos
-              int chunkX = chunk.getPos().x;
-                                         ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/structure/ChunkGeneratorMixin.java:54: error: z has private access in ChunkPos
-              int chunkZ = chunk.getPos().z;
-                                         ^
   Note: Recompile with -Xlint:unchecked for details.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/PathfindingTask.java:32: error: cannot find symbol
-  extends ComputeTask<Input, Output> {
-                      ^
-    symbol: class Input
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/PathfindingTask.java:32: error: cannot find symbol
-  extends ComputeTask<Input, Output> {
-                             ^
-    symbol: class Output
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/EntityPhysicsTask.java:30: error: cannot find symbol
-  extends ComputeTask<Input, Output> {
-                      ^
-    symbol: class Input
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/EntityPhysicsTask.java:30: error: cannot find symbol
-  extends ComputeTask<Input, Output> {
-                             ^
-    symbol: class Output
   Note: Some input files use unchecked or unsafe operations.
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/RandomTickTask.java:74: error: variable c2 is already defined in method executeSync(Input)
-              for (Candidate c2 : input.candidates) {
-                             ^
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/util/BlockStateRegistry.java:83: error: cannot find symbol
-              this.opacityTable[id] = (byte)Math.min(15, state.getLightBlock());
-                                                              ^
-    symbol:   method getLightBlock()
-    location: variable state of type BlockState
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/GpuDensityFunction.java:54: error: cannot find symbol
-              if (this.program.isBlendSensitive() && first.getBlender() != NO_BLENDING) {
-                                                          ^
-    symbol:   method getBlender()
-    location: variable first of type FunctionContext
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:151: error: cannot find symbol
-          for (Map.Entry entry : state.getValues().entrySet()) {
-                                                  ^
-    symbol:   method entrySet()
-    location: interface Stream<Value<?>>
-  /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:170: error: cannot find symbol
-                      if (!seen.add(ChunkPos.asLong((int)(cx + dx), (int)(cz + dz))) || (chunk = this.level.getChunkSource().getChunkNow(cx + dx, cz + dz)) == null) continue;
-                                            ^
-    symbol:   method asLong(int,int)
-    location: class ChunkPos
-  30 errors
+  1 error
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
@@ -295,121 +72,14 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compile
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
 Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/PathfindingTask.java:32: error: cannot find symbol
-extends ComputeTask<Input, Output> {
-                    ^
-  symbol: class Input
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/PathfindingTask.java:32: error: cannot find symbol
-extends ComputeTask<Input, Output> {
-                           ^
-  symbol: class Output
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/EntityPhysicsTask.java:30: error: cannot find symbol
-extends ComputeTask<Input, Output> {
-                    ^
-  symbol: class Input
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/EntityPhysicsTask.java:30: error: cannot find symbol
-extends ComputeTask<Input, Output> {
-                           ^
-  symbol: class Output
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/util/BlockStateRegistry.java:83: error: cannot find symbol
-            this.opacityTable[id] = (byte)Math.min(15, state.getLightBlock());
-                                                            ^
-  symbol:   method getLightBlock()
-  location: variable state of type BlockState
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/ComputePipeline.java:66: error: incompatible types: CompletableFuture<T> cannot be converted to CompletableFuture<Object>
-            for (CompletableFuture<Object> completableFuture : futures) {
-                                                               ^
-  where T is a type-variable:
-    T extends Object declared in class ComputePipeline
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/ComputePipeline.java:109: error: incompatible types: CompletableFuture<T> cannot be converted to CompletableFuture<Object>
-            for (CompletableFuture<Object> completableFuture : futures) {
-                                                               ^
-  where T is a type-variable:
-    T extends Object declared in class ComputePipeline
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/batch/BatchCoalescer.java:31: error: incompatible types: Object cannot be converted to R
-    private final R NOT_READY = new Object();
-                                ^
-  where R is a type-variable:
-    R extends Object declared in class BatchCoalescer
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/GpuDensityFunction.java:21: error: GpuDensityFunction is not abstract and does not override abstract method mapChildren(Visitor) in DensityFunction
-public final class GpuDensityFunction
-             ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/GpuDensityFunction.java:54: error: cannot find symbol
-            if (this.program.isBlendSensitive() && first.getBlender() != NO_BLENDING) {
-                                                        ^
-  symbol:   method getBlender()
-  location: variable first of type FunctionContext
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityProgram.java:72: error: incompatible types: invalid method reference
-        BatchCoalescer batchCoalescer = this.coalescer = config.chunkGenMaxBatch > 1 ? new BatchCoalescer(config.chunkGenMaxBatch, config.chunkGenMinLingerMicros * 1000L, config.chunkGenMaxLingerMicros * 1000L, this::runBatch) : null;
-                                                                                                                                                                                                                   ^
-    incompatible types: Object cannot be converted to List<FillRequest>
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityInstaller.java:42: error: incompatible types: Object cannot be converted to DensityProgram
-            DensityProgram shared = byFingerprint.computeIfAbsent(program.fingerprint(), fingerprint -> new DensityProgram(engine, program, label + "_" + counter.incrementAndGet()));
-                                                                 ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/RandomTickTask.java:74: error: variable c2 is already defined in method executeSync(Input)
-            for (Candidate c2 : input.candidates) {
-                           ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/task/RandomTickTask.java:99: error: incompatible types: cl_kernel cannot be converted to Candidate
-            c2 = kernel;
-                 ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:81: error: incompatible types: ServerLightingProviderMixin cannot be converted to LevelLightEngine
-                this.applyCentreChunk((LevelLightEngine)this, chunkPos, blockLight, skyLight, minY, height);
-                                                        ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:124: error: x has private access in ChunkPos
-                Object view = ServerLightingProviderMixin.lightChunk(chunkProvider, centrePos.x + dx, centrePos.z + dz);
-                                                                                             ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:124: error: z has private access in ChunkPos
-                Object view = ServerLightingProviderMixin.lightChunk(chunkProvider, centrePos.x + dx, centrePos.z + dz);
-                                                                                                               ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/lighting/ServerLightingProviderMixin.java:149: error: incompatible types: ServerLightingProviderMixin cannot be converted to LevelLightEngine
-            LevelLightEngine provider = (LevelLightEngine)this;
-                                                          ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:112: error: x has private access in ChunkPos
-                        int wx = pos.x * 16 + lx;
-                                    ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:114: error: z has private access in ChunkPos
-                        int wz = pos.z * 16 + lz;
-                                    ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:132: error: random has protected access in Level
-                        currentState.randomTick(this.level, pos, this.level.random);
-                                                                           ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:151: error: cannot find symbol
-        for (Map.Entry entry : state.getValues().entrySet()) {
-                                                ^
-  symbol:   method entrySet()
-  location: interface Stream<Value<?>>
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:165: error: x has private access in ChunkPos
-            int cx = player.chunkPosition().x;
-                                           ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:166: error: z has private access in ChunkPos
-            int cz = player.chunkPosition().z;
-                                           ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/tick/ServerChunkManagerMixin.java:170: error: cannot find symbol
-                    if (!seen.add(ChunkPos.asLong((int)(cx + dx), (int)(cz + dz))) || (chunk = this.level.getChunkSource().getChunkNow(cx + dx, cz + dz)) == null) continue;
-                                          ^
-  symbol:   method asLong(int,int)
-  location: class ChunkPos
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/structure/ChunkGeneratorMixin.java:53: error: x has private access in ChunkPos
-            int chunkX = chunk.getPos().x;
-                                       ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/structure/ChunkGeneratorMixin.java:54: error: z has private access in ChunkPos
-            int chunkZ = chunk.getPos().z;
-                                       ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/explosion/ExplosionMixin.java:94: error: incompatible types: Object cannot be converted to Integer
-            cir.setReturnValue((Object)output.affectedBlockPositions.size());
-                               ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/physics/EntityPhysicsMixin.java:42: error: incompatible types: EntityPhysicsMixin cannot be converted to ServerLevel
-        ServerLevel world = (ServerLevel)this;
-                                         ^
-/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/mixin/pathfinding/EntityNavigationMixin.java:73: error: incompatible types: Object cannot be converted to Path
-                cir.setReturnValue((Object)path);
-                                   ^
+/home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/mod/density/DensityTranspiler.java:87: error: unreported exception IOException; must be caught or declared to be thrown
+            stream.close();
+                        ^
 Note: /home/runner/work/gpumod-26.2/gpumod-26.2/src/main/java/com/gpumod/core/GPUEngine.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-30 errors
+1 error
 	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:89)
 	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:50)
 	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
@@ -544,5 +214,5 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 	... 30 more
 
 
-BUILD FAILED in 40s
+BUILD FAILED in 15s
 1 actionable task: 1 executed
