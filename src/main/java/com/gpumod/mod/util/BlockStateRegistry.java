@@ -46,9 +46,8 @@ public class BlockStateRegistry {
         this.registerSimpleBlocks();
         for (Block block : BuiltInRegistries.BLOCK) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-                int id;
                 if (this.stateToId.containsKey(state)) continue;
-                ++this.nextId;
+                int id = this.nextId++;
                 this.stateToId.put(state, id);
                 this.idToState.put(id, state);
                 this.fillProperties(id, state);
