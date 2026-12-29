@@ -58,35 +58,15 @@ public final class DensityTranspiler {
     }
 
     public static String runtimeTemplate() {
-        String string;
-        block9: {
-            InputStream stream = DensityTranspiler.class.getResourceAsStream("/kernels/density_runtime.cl");
-            try {
-                if (stream == null) {
-                    throw new IllegalStateException("kernels/density_runtime.cl is missing from the jar");
-                }
-                string = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
-                if (stream == null) break block9;
+        try (InputStream stream = DensityTranspiler.class.getResourceAsStream("/kernels/density_runtime.cl")) {
+            if (stream == null) {
+                throw new IllegalStateException("kernels/density_runtime.cl is missing from the jar");
             }
-            catch (Throwable throwable) {
-                try {
-                    if (stream != null) {
-                        try {
-                            stream.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (IOException e) {
-                    throw new IllegalStateException("cannot read the density kernel runtime template", e);
-                }
-            }
-            stream.close();
+            return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
         }
-        return string;
+        catch (IOException e) {
+            throw new IllegalStateException("cannot read the density kernel runtime template", e);
+        }
     }
 
     public static Program compile(Object root, String runtimeTemplate) {
