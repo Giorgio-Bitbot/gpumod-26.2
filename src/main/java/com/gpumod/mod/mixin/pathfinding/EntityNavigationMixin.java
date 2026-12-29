@@ -52,7 +52,7 @@ public abstract class EntityNavigationMixin {
     private static ComputePipeline<PathfindingTask.PathRequest, PathfindingTask.PathResult> pipeline;
     private static final Map<Long, PathfindingTask.PathResult> resultCache;
 
-    @Inject(method={"createPath"}, at={@At(value="HEAD")}, cancellable=true)
+    @Inject(method={"createPath(Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/pathfinder/Path;"}, at={@At(value="HEAD")}, cancellable=true)
     private void gpuFindPath(BlockPos target, int distance, CallbackInfoReturnable<Path> cir) {
         if (!GPUMod.isGPUReady() || !GPUConfig.getInstance().pathfindingEnabled) {
             return;
