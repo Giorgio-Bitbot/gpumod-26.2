@@ -138,35 +138,15 @@ public class KernelManager {
     }
 
     private String readResource(String path) {
-        String string;
-        block9: {
-            InputStream is = this.getClass().getResourceAsStream(path);
-            try {
-                if (is == null) {
-                    throw new RuntimeException("Kernel resource not found: " + path);
-                }
-                string = new String(is.readAllBytes(), StandardCharsets.UTF_8);
-                if (is == null) break block9;
+        try (InputStream is = this.getClass().getResourceAsStream(path)) {
+            if (is == null) {
+                throw new RuntimeException("Kernel resource not found: " + path);
             }
-            catch (Throwable throwable) {
-                try {
-                    if (is != null) {
-                        try {
-                            is.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (IOException e) {
-                    throw new RuntimeException("Failed to read kernel resource: " + path, e);
-                }
-            }
-            is.close();
+            return new String(is.readAllBytes(), StandardCharsets.UTF_8);
         }
-        return string;
+        catch (IOException e) {
+            throw new RuntimeException("Failed to read kernel resource: " + path, e);
+        }
     }
 
     public void shutdown() {
