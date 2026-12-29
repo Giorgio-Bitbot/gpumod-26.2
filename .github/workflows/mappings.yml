@@ -1,0 +1,17 @@
+name: Get mappings
+on: [push, workflow_dispatch]
+jobs:
+  mappings:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -e
+          M=$(curl -sSf https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | jq -r '.versions[]|select(.id=="1.21.11")|.url')
+          curl -sSf -o mojang.txt "$(curl -sSf "$M" | jq -r .downloads.server_mappings.url)"
+          curl -sSfL -o intermediary.tiny https://raw.githubusercontent.com/FabricMC/intermediary/master/mappings/1.21.11.tiny
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mappings
+          path: |
+            mojang.txt
+            intermediary.tiny
